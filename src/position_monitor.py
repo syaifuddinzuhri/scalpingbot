@@ -12,6 +12,14 @@ from datetime import datetime, timedelta
 
 from src.notifier.telegram import notify
 from src.report.daily import record_close
+from src import config
+
+
+def _fmt(amount: float) -> str:
+    """Format angka ke currency akun, e.g. Rp 1.250.000 atau $12.50"""
+    if config.ACCOUNT_CURRENCY == "IDR":
+        return f"Rp {amount:,.0f}".replace(",", ".")
+    return f"{amount:+.2f} {config.ACCOUNT_CURRENCY}"
 
 
 # ticket_id → {"symbol", "type", "volume", "open_price", "sl", "tp"}
@@ -72,16 +80,17 @@ def sync():
             emoji = "❌"
             label = "STOP LOSS"
 
+        profit_fmt = _fmt(profit)
         msg = (
             f"{emoji} *{label}* — {pos['symbol']}\n"
             f"Arah   : {pos['type']}\n"
             f"Open   : {pos['open_price']}\n"
             f"Close  : {close_price}\n"
-            f"Profit : {profit:+.2f} USD\n"
+            f"Profit : {profit_fmt}\n"
             f"Lot    : {pos['volume']}"
         )
         notify(msg)
         record_close(pos["symbol"], pos["type"], profit, label)
-        print(f"[MONITOR] {label} {pos['symbol']} profit={profit:+.2f}")
+        print(f"[MONITOR] {label} {pos['symbol']} profit={profit_fmt}")
 
     _open_positions = current

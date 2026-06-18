@@ -35,6 +35,9 @@ MAX_OPEN_TRADES  = int(os.getenv("MAX_OPEN_TRADES", "3"))
 # ── Loop ──────────────────────────────────────────────────────
 SCAN_INTERVAL = int(os.getenv("SCAN_INTERVAL", "5"))
 
+# ── Account ───────────────────────────────────────────────────
+ACCOUNT_CURRENCY = os.getenv("ACCOUNT_CURRENCY", "IDR")
+
 # ── Telegram ──────────────────────────────────────────────────
 TELEGRAM_TOKEN   = os.getenv("TELEGRAM_TOKEN", "")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")

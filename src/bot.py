@@ -104,7 +104,7 @@ def run():
             f"Total closed      : {report['total_closed']}\n"
             f"✅ TP : {report['total_tp']}  ❌ SL : {report['total_sl']}\n"
             f"Win rate : {report.get('win_rate_pct', 0)}%\n"
-            f"Profit hari ini : {report['total_profit']:+.2f} USD"
+            f"Profit hari ini : Rp {report['total_profit']:,.0f}".replace(",", ".")
         )
     finally:
         mt5c.disconnect()
